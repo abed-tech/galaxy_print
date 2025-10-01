@@ -1,0 +1,313 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Galaxie Print - Imprimerie professionnelle à Kinshasa. Flyers, affiches, cartes de visite et plus. Contactez-nous via WhatsApp.">
+<title>Galaxie Print | Imprimerie à Kinshasa</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome pour icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+a { text-decoration:none; color: inherit; }
+img { max-width:100%; display:block; }
+
+/* VARIABLES */
+:root {
+  --primary-color: #1a73e8;
+  --secondary-color: #f4f4f4;
+  --text-color: #333;
+  --button-color: #25D366;
+}
+
+/* BODY */
+body { background: var(--secondary-color); color: var(--text-color); scroll-behavior: smooth; }
+
+/* HEADER */
+header {
+  background:#fff;
+  padding:15px 20px;
+  position: sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo { font-size: 24px; font-weight: 700; color: var(--primary-color); }
+
+nav { 
+
+}
+nav ul { display:flex; list-style:none; gap:20px; }
+nav ul li a { font-weight:500; transition: color 0.3s; }
+nav ul li a:hover { color: var(--primary-color); }
+
+/* MENU BURGER */
+.menu-toggle { display:none; font-size:24px; cursor:pointer; }
+nav.active ul { display:flex; flex-direction:column; background:#fff; position:absolute; top:65px; right:20px; padding:15px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+nav.active ul li { margin-bottom:10px; }
+nav.active ul li:last-child { margin-bottom:0; }
+
+/* BANNER */
+.banner {
+  background: url('https://tse1.mm.bing.net/th/id/OIP.Tyz9bB5Moz_utB-Dn9p0FwHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3') center/cover no-repeat;
+  color:#fff;
+  text-align:center;
+  padding:100px 20px 60px;
+  position: relative;
+}
+.banner::after {
+  content:"";
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+}
+.banner-content { position: relative; z-index:1; }
+.banner h1 { font-size: 36px; margin-bottom:20px; }
+.banner p { font-size: 18px; margin-bottom:30px; }
+.banner .btn-whatsapp {
+  background: var(--button-color);
+  color:#fff;
+  padding:15px 25px;
+  border-radius:50px;
+  font-weight:500;
+  transition: background 0.3s;
+  display:inline-block;
+}
+.banner .btn-whatsapp:hover { background: #128C7E; }
+
+/* SECTIONS */
+section { padding:80px 20px; max-width:1200px; margin:0 auto; }
+section h2 { font-size:28px; margin-bottom:30px; text-align:center; color: var(--primary-color); }
+section p { max-width:800px; margin:0 auto 20px; text-align:center; }
+
+/* SERVICES */
+.services { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:30px; }
+.service-card {
+  background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.service-card:hover { transform: translateY(-5px); }
+.service-card img { border-radius:10px; margin-bottom:15px; }
+.service-card h3 { margin-bottom:10px; color: var(--primary-color); }
+.service-card p { font-size:14px; line-height:1.5; }
+
+/* ABOUT */
+.about { display:flex; flex-wrap:wrap; align-items:center; gap:40px; }
+.about img { flex:1; border-radius:10px; }
+.about-text { flex:1; }
+.about-text p { text-align:left; }
+
+/* LOCATIONS */
+.locations { display:flex; flex-direction:column; gap:30px; }
+.location { background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.location h3 { margin-bottom:10px; color: var(--primary-color); }
+.location p { font-size:14px; line-height:1.5; }
+.map { margin-top:20px; border-radius:10px; overflow:hidden; height:300px; }
+
+/* CONTACT */
+.contact-form { max-width:600px; margin:0 auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.contact-form input, .contact-form textarea { width:100%; padding:15px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; }
+.contact-form button { background: var(--primary-color); color:#fff; padding:15px 25px; border:none; border-radius:50px; font-weight:500; cursor:pointer; transition: background 0.3s; }
+.contact-form button:hover { background:#0b52c1; }
+
+/* GALLERY */
+.gallery { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:15px; }
+.gallery img { border-radius:10px; transition: transform 0.3s; }
+.gallery img:hover { transform: scale(1.05); }
+
+/* FOOTER */
+footer { background:#222; color:#fff; text-align:center; padding:30px 20px; margin-top:50px; }
+footer a { color:#25D366; margin:0 10px; font-size:20px; transition: color 0.3s; }
+footer a:hover { color:#fff; }
+
+/* BOUTON WHATSAPP FLOTTANT */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: background 0.3s, transform 0.3s;
+}
+.whatsapp-float:hover {
+  background-color: #128C7E;
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  nav ul { display:none; flex-direction:column; }
+  .menu-toggle { display:block; }
+}
+
+@media(max-width:768px){
+  .about { flex-direction: column; }
+  .banner h1 { font-size:28px; }
+  .banner p { font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Galaxie Print</div>
+  <nav id="nav">
+    <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+    <ul>
+      <li><a href="#home">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#locations">Localisations</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- BANNER -->
+<section class="banner" id="home">
+  <div class="banner-content">
+    <h1>Impressions de qualité professionnelle à Kinshasa</h1>
+    <p>Galaxie Print, votre partenaire pour tous vos besoins d'impression.</p>
+    <a href="https://wa.me/243907034929" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contactez-nous</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Nos Services</h2>
+  <p>Nous proposons une large gamme de services d'impression de haute qualité.</p>
+  <div class="services">
+    <div class="service-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.aO59BIJ_skmgdYYhFzwaBQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Flyers">
+      <h3>Impression de Flyers</h3>
+      <p>Flyers personnalisés pour promouvoir votre entreprise efficacement.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.1YZ9hxIFblBo1LFTi4GvJwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cartes de visite">
+      <h3>Cartes de visite</h3>
+      <p>Cartes de visite professionnelles pour marquer les esprits.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://th.bing.com/th/id/R.52dcbc931f97085b87d3baf128345ac5?rik=V5OalN98Bo23eQ&pid=ImgRaw&r=0" alt="Brochures">
+      <h3>Brochures & Catalogues</h3>
+      <p>Brochures élégantes pour présenter vos produits et services.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.DFp96iFy5qv6FUfXn81tPgHaE9?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Affiches">
+      <h3>Affiches & Pancartes</h3>
+      <p>Affiches de haute qualité pour vos événements et campagnes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>Qui sommes-nous</h2>
+  <div class="about">
+    <img src="https://th.bing.com/th/id/R.f9b0840551951668a15141ef68a3d0db?rik=ggWRF%2fS8GL%2fjug&pid=ImgRaw&r=0" alt="Équipe Galaxie Print">
+    <div class="about-text">
+      <p>Galaxie Print est une imprimerie professionnelle située à Kinshasa, spécialisée dans la qualité et l’efficacité. Notre mission est de fournir à nos clients des impressions exceptionnelles avec un service rapide et fiable. Notre équipe expérimentée utilise les dernières technologies d’impression pour répondre à tous vos besoins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <h2>Nos Localisations</h2>
+  <div class="locations">
+    <div class="location">
+      <h3>Kalamu</h3>
+      <p>Derrière la maison communale de Kalamu, en diagonale de l’église Sang Précieux, près du parquet de grande instance de Kalamu.</p>
+      <div class="map">
+        <iframe src="https://www.google.com/maps?q=Kalamu,+Kinshasa&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="location">
+      <h3>Limete</h3>
+      <p>7ème Rue Industrielle, référence Église Chapelle des Vainqueurs.</p>
+      <div class="map">
+        <iframe src="https://www.google.com/maps?q=7ème+Rue+Industrielle,+Limete,+Kinshasa&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contactez-nous</h2>
+  <form class="contact-form" action="#" method="POST">
+    <input type="text" name="name" placeholder="Nom complet" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Téléphone" required>
+    <textarea name="message" placeholder="Votre message" rows="5" required></textarea>
+    <button type="submit">Envoyer</button>
+    <p style="text-align:center; margin-top:15px;">
+      Ou contactez-nous directement sur WhatsApp : 
+      <a href="https://wa.me/243xxxxxxxxx" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </p>
+  </form>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Galerie / Portfolio</h2>
+  <div class="gallery">
+    <img src="https://th.bing.com/th/id/OIP.K209D25aG3PDVplNyf5ipQHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Flyers">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.-8bzyYZ1Yg1uVzYGgfvAggHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cartes de visite">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.ZEp8-V9y1RbKdZR5fNnCPwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Brochures">
+    <img src="https://th.bing.com/th/id/R.036b267cd6c1f77dc8966b8e6fb92570?rik=bdzKom85fldWxw&pid=ImgRaw&r=0" alt="Affiches">
+    <img src="https://th.bing.com/th/id/R.f9b0840551951668a15141ef68a3d0db?rik=ggWRF%2fS8GL%2fjug&pid=ImgRaw&r=0" alt="Équipe">
+    <img src="https://th.bing.com/th/id/OIP.eI9n2ctCR_CMAzYjjOhqXgHaFj?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locaux">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Galaxie Print. Tous droits réservés.</p>
+  <p>
+    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+  </p>
+</footer>
+
+<!-- BOUTON WHATSAPP FLOTTANT -->
+<a href="https://wa.me/243907034929" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// MENU BURGER
+const menuToggle = document.getElementById('menu-toggle');
+const nav = document.getElementById('nav');
+
+menuToggle.addEventListener('click', () => {
+  nav.classList.toggle('active');
+});
+</script>
+
+</body>
+</html>
